@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulot Tafsilotlari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../csss/single.css">
+</head>
+<body>
+    <!-- Top Back Navigation -->
+    <div class="top-nav">
+        <button id="backBtn" class="nav-back-btn">
+            <i class="bi bi-arrow-left"></i> Bosh sahifaga qaytish
+        </button>
+    </div>
+
+    <!-- Main Single Product Card -->
+    <div class="single-wrapper">
+        <div class="single">
+
+            <div class="single-media">
+                <img src="" alt="" class="single_img">
+            </div>
+
+            <div class="single-body">
+                <span class="single-eyebrow">Mahsulot kartasi</span>
+                <h1 class="single_title">Loading...</h1>
+
+                <div class="single-price-tag">
+                    <strong class="single_price">$0.00</strong>
+                </div>
+
+                <div class="rating-badge">
+                    <span class="star-icon">⭐</span>
+                    <span class="single_text">0.0</span>
+                </div>
+
+                <div class="single-divider" aria-hidden="true"></div>
+
+                <p class="single_desc"></p>
+
+                <div class="single-actions">
+                    <button id="singleCartBtn" class="single-action-btn cart-btn">
+                        <i class="bi bi-cart-plus-fill"></i> Savatga qo'shish
+                    </button>
+                    <button id="singleBuyBtn" class="single-action-btn buy-btn">
+                        <i class="bi bi-credit-card-2-front-fill"></i> Rasmiylashtirish
+                    </button>
+                    <button id="singleFavBtn" class="single-action-btn fav-btn">
+                        <i class="bi bi-heart-fill"></i> Saralash
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments / Izohlar Section -->
+        <section class="comments-section">
+            <div class="section-header">
+                <h2><i class="bi bi-chat-left-text-fill text-accent"></i> Izohlar va Sharhlar</h2>
+                <span id="commentCountBadge" class="comment-count-badge">0 izoh</span>
+            </div>
+
+            <!-- New Comment Form -->
+            <form id="commentForm" class="comment-form">
+                <h3>Izoh qoldirish</h3>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="commentAuthorInp">Ismingiz</label>
+                        <input type="text" id="commentAuthorInp" placeholder="Ismingizni kiriting..." required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="commentRatingInp">Bahoingiz (1 - 5 star)</label>
+                        <select id="commentRatingInp">
+                            <option value="5">⭐⭐⭐⭐⭐ 5 - A'lo</option>
+                            <option value="4">⭐⭐⭐⭐ 4 - Yaxshi</option>
+                            <option value="3">⭐⭐⭐ 3 - Qanoatli</option>
+                            <option value="2">⭐⭐ 2 - Yomon emas</option>
+                            <option value="1">⭐ 1 - Yomon</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="commentTextInp">Izohingiz</label>
+                    <textarea id="commentTextInp" rows="3" placeholder="Mahsulot haqida fikringizni yozing..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-comment-btn">
+                    <i class="bi bi-send-fill"></i> Izohni yuborish
+                </button>
+            </form>
+
+            <!-- Comments List -->
+            <div id="commentsList" class="comments-list">
+                <!-- Dynamic Comments -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Checkout Modal (Mahsulotni rasmiylashtirish) -->
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content modal-checkout">
+            <div class="modal-header">
+                <h2><i class="bi bi-credit-card-2-front-fill text-success"></i> Mahsulotni rasmiylashtirish</h2>
+                <button id="closeCheckoutModal" class="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body checkout-body">
+                
+                <!-- Interactive Payment Card Visual -->
+                <div class="card-visual-container">
+                    <div class="card-visual" id="cardVisual">
+                        <div class="card-visual-top">
+                            <div class="card-chip">
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                            </div>
+                            <div class="card-brand-badge" id="cardBrandBadge">UZCARD</div>
+                        </div>
+                        <div class="card-visual-number" id="cardVisualNumber">
+                            8600 •••• •••• ••••
+                        </div>
+                        <div class="card-visual-bottom">
+                            <div class="card-holder-group">
+                                <span class="card-label">KARTA SOHIBI</span>
+                                <span class="card-holder-name" id="cardVisualHolder">ISM FAMILIYA</span>
+                            </div>
+                            <div class="card-expiry-group">
+                                <span class="card-label">MUDDATI</span>
+                                <span class="card-expiry-date" id="cardVisualExpiry">MM/YY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <form id="checkoutForm" class="checkout-form">
+                    <div class="form-section-title">
+                        <i class="bi bi-person-vcard"></i> Xaridor ma'lumotlari
+                    </div>
+                    <div class="checkout-form-grid">
+                        <div class="input-group">
+                            <label for="payName">Ism va Familiyangiz</label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-person"></i>
+                                <input type="text" id="payName" placeholder="Masalan: Ali Valiyev" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="payPhone">Telefon raqamingiz</label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-telephone"></i>
+                                <input type="tel" id="payPhone" placeholder="+998 90 123 45 67" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="payAddress">Yetkazib berish manzili</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-geo-alt"></i>
+                            <input type="text" id="payAddress" placeholder="Toshkent sh., Yunusobod t., 12-uy" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title" style="margin-top: 10px;">
+                        <i class="bi bi-credit-card-fill"></i> Bank kartasi ma'lumotlari
+                    </div>
+
+                    <div class="input-group">
+                        <label for="payCardNumber">Karta raqami</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-credit-card-2-back"></i>
+                            <input type="text" id="payCardNumber" placeholder="8600 0000 0000 0000" maxlength="19" required>
+                        </div>
+                    </div>
+
+                    <div class="checkout-form-grid">
+                        <div class="input-group">
+                            <label for="payCardExpiry">Amal qilish muddati</label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-calendar-event"></i>
+                                <input type="text" id="payCardExpiry" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="payCardCvc">CVC / CVV (3 xonali kod)</label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-shield-lock"></i>
+                                <input type="password" id="payCardCvc" placeholder="•••" maxlength="4" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Box -->
+                    <div class="checkout-summary-box">
+                        <div class="summary-header">
+                            <span>Buyurtma haqida</span>
+                            <span id="checkoutItemCount">1 ta mahsulot</span>
+                        </div>
+                        <div id="checkoutSummaryItems" class="summary-items-mini">
+                            <!-- Items snippet -->
+                        </div>
+                        <div class="summary-total">
+                            <span>Jami to'lov:</span>
+                            <strong id="checkoutTotalAmount">$0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="checkout-actions">
+                        <button type="button" id="cancelCheckoutBtn" class="btn-secondary-custom">Bekor qilish</button>
+                        <button type="submit" id="submitPaymentBtn" class="btn-pay-custom">
+                            <i class="bi bi-shield-check"></i> To'lovni tasdiqlash (<span id="payBtnAmount">$0.00</span>)
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Receipt Modal -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content modal-success">
+            <div class="success-icon-wrap">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h2>Buyurtmangiz rasmiylashtirildi! 🎉</h2>
+            <p class="success-subtitle">Xaridingiz uchun rahmat. Tez orada kuryerimiz siz bilan bog'lanadi.</p>
+            
+            <div class="receipt-card">
+                <div class="receipt-row">
+                    <span>Buyurtma ID:</span>
+                    <strong id="receiptOrderId">#ORD-000000</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Qabul qiluvchi:</span>
+                    <strong id="receiptName">-</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Manzil:</span>
+                    <strong id="receiptAddress">-</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>To'lov usuli:</span>
+                    <strong id="receiptCardType">Karta (Uzcard)</strong>
+                </div>
+                <div class="receipt-row total">
+                    <span>Jami to'langan:</span>
+                    <strong id="receiptAmount">$0.00</strong>
+                </div>
+            </div>
+
+            <button id="closeSuccessBtn" class="btn-primary-custom btn-full">
+                Bosh sahifaga qaytish
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="singleToast" class="single-toast">
+        <span id="singleToastMsg"></span>
+    </div>
+
+    <script src="../js/single.js"></script>
+</body>
+</html>

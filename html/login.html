@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga kirish</title>
+    <link rel="stylesheet" href="../csss/login.css">
+</head>
+<body>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div class="modal-icon">✓</div>
+        <h1 class="modal-title">Muvaffaqiyatli</h1>
+        <p class="modal-text">Iltimos kuting....</p>
+      </div>
+    </div>
+    <div class="loading_close">
+        <h1></h1>
+    </div>
+
+
+    <div class="login-card">
+        <h2>Xush kelibsiz</h2>
+        <p class="subtitle">Davom etish uchun hisobingizga kiring</p>
+        <form action="#">
+            <div class="input-group">
+                <label for="name">Ismingiz</label>
+                <input type="text" id="name" placeholder="Ismingizni kiriting" class="inpName" required>
+            </div>
+            <div class="input-group">
+                <label for="pass">Parolingizni kiriting</label>
+                <input type="text" id="pass" placeholder="Parolingizni kiriting" class="inpParol" required>
+            </div>
+            <button type="submit" id="sendUser">Kirish</button>
+        </form>
+    </div>
+    <script src="../js/login.js"></script>
+</body>
+</html>

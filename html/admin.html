@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Mahsulotlar Boshqaruvi</title>
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../csss/admin.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="admin-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon">📦</div>
+                <div>
+                    <h1>Admin Panel</h1>
+                    <span class="brand-sub">Mahsulotlar boshqaruvi</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="addProductBtn" class="btn btn-primary">
+                    <span class="btn-icon">+</span> Yangi mahsulot qo'shish
+                </button>
+                <button id="logoutBtn" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i> Chiqish
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Control Toolbar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Mahsulot nomi yoki ta'rifi bo'yicha qidiruv...">
+            </div>
+            <div class="stats-badge">
+                Jami: <strong id="productCount">0</strong> ta mahsulot
+            </div>
+        </div>
+
+        <!-- Product Cards Grid Container -->
+        <div id="coatier"></div>
+    </main>
+
+    <!-- Modal Dialog (Add / Edit Product) -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modalTitle">Yangi mahsulot qo'shish</h2>
+                <button id="modalCloseBtn" class="close-btn">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productIdInp">
+                
+                <div class="form-group">
+                    <label for="titleInp">Mahsulot nomi</label>
+                    <input type="text" id="titleInp" placeholder="Masalan: iPhone 15 Pro Max" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="priceInp">Narxi ($)</label>
+                    <input type="number" step="0.01" id="priceInp" placeholder="Masalan: 999.99" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descInp">Mahsulot ta'rifi</label>
+                    <textarea id="descInp" rows="3" placeholder="Mahsulot haqida ma'lumot yozing..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageInp">Rasm havolasi (URL)</label>
+                    <input type="url" id="imageInp" placeholder="https://example.com/product.jpg" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="modalCancelBtn" class="btn btn-secondary">Bekor qilish</button>
+                    <button type="submit" id="modalSubmitBtn" class="btn btn-primary">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastMessage">Xabar</span>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>
